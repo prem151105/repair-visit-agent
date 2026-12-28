@@ -35,7 +35,7 @@ flowchart LR
 
 LangGraph passes the schedule between calls. A handoff saves a flagged case for a coordinator. The simulation treats unverified appointments as unready for dispatch. Only exact requested hours are assigned, in input order, to the first free technician. This can give Asha more work. There is no travel model, alternate-day booking or live callback service.
 
-**Language modes.** Offline mode accepts three comma-separated phrases, e.g. `पंखा बंद है, मंदिर के पास, सुबह 9 बजे`. It uses explicit patterns for hazards, contradictions and opt-outs. Set USE_LLM=1 and supply OPENAI_API_KEY in the environment for free-form LangChain extraction. A ChatPromptTemplate supplies the reply and retrieved evidence to gpt-4o-mini with a Pydantic schema. Model calls can incur charges. The small lexical retriever matches curated questions such as “What is the inspection fee?” or “filter price”. Offline answers quote the retrieved text directly. Model mode checks the generated answer against that text. Unknown questions go to review. Neither mode covers all paraphrases. See training.jsonl for ten labeled examples.
+**Language modes.** Offline mode accepts three comma-separated phrases, e.g. `पंखा बंद है, मंदिर के पास, सुबह 9 बजे`. It uses explicit patterns for hazards, contradictions and opt-outs. Set USE_LLM=1 and supply OPENAI_API_KEY in the environment for free-form LangChain extraction. A ChatPromptTemplate supplies the reply and retrieved evidence to gpt-4o-mini with a Pydantic schema. Model calls can incur charges. The small lexical retriever matches curated questions such as “What is the inspection fee?” or “filter price”. Offline answers quote the retrieved text directly. Model mode passes the matched fact as context and returns the stored wording directly. Unknown questions go to review. Neither mode covers all paraphrases. See training.jsonl for ten labeled examples.
 
 ## Persistence
 For local Docker setup run `docker compose up -d`. After both services start, use the following in PowerShell. On Unix use `export NAME=value` instead.
@@ -72,5 +72,6 @@ The two writes are separate. A MongoDB outage after SQL commit needs reconciliat
 Homes 01–03 take 09:00. Homes 12–14 fill 11:00, 14:00 and 16:00. The tests also cover cancellation and a successful time change.
 
 ## LangSmith
-Set LANGSMITH_ENDPOINT to your workspace API host. The linked examples used https://aws.api.smith.langchain.com.
+The two public traces at the top are hosted examples. To reproduce them, set LANGSMITH_ENDPOINT to your workspace API host. The linked examples used https://aws.api.smith.langchain.com.
 Set LANGSMITH_API_KEY in the environment and run `python traces.py`. It prints two private run links. Set SHARE_TRACES=1 to create public links for these mock runs. The second wrapper marks the invalid-key business outcome as an error for inspection. The graph itself handles it normally. No provider failure is implied.
+

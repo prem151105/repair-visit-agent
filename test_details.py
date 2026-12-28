@@ -3,6 +3,7 @@ import os
 import unittest
 from unittest.mock import patch
 from langchain_core.runnables import RunnableLambda
+from agent import run, retrieve
 from agent import extract
 
 
@@ -20,8 +21,10 @@ class DetailTests(unittest.TestCase):
         def structured(schema):
             def respond(prompt):
                 self.assertIn("Inspection costs INR 250.", prompt.to_string())
-                return schema(problem="Leak", landmark="Park", slot="11", answer="INR 999")
+                return schema(problem="Leak", landmark="Park", slot="11")
             return RunnableLambda(respond)
         chat.return_value.with_structured_output.side_effect = structured
-        with self.assertRaisesRegex(ValueError, "Unverified answer"):
-            extract("Leak near Park at eleven", "inspection fee", "Inspection costs INR 250.")
+        row = run([("09","1","Leak near Park at eleven","How much is the inspection fee?")])[0]
+        self.assertEqual(row["transcript"][-1], "Inspection costs INR 250.")
+        self.assertIn("Reschedule from 09", row["reason"])
+        self.assertIsNone(retrieve("How much is the repair cost?"))
