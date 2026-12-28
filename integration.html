@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Repair visits | Integration design</title>
+<style>
+@page{size:A4;margin:15mm}body{font:15px/1.45 Segoe UI,Arial;color:#173248;margin:4% auto;max-width:740px}h1{font-size:34px;margin:8px 0}h2{font-size:18px;margin-bottom:4px;color:#006a62}header{font-weight:bold;letter-spacing:2px;color:#007568}nav{background:#12324a;color:white;padding:20px;margin:20px 0;font-weight:bold}section{border-top:1px solid #b5c9cc;margin-top:16px}code{background:#ecf5f4;font-size:13px}p{margin:6px 0}@media print{body{margin:0;font-size:13px}nav{color:#12324a;border:1px solid;padding:12px}}
+</style>
+<header>SHRAMII &nbsp; / &nbsp; PROPOSED INTEGRATION &nbsp; / &nbsp; ANURAG JAISWAL</header>
+<h1>From booking to dispatch</h1>
+<nav>Booking API → Call queue → Voice provider → LangGraph → Schedule API</nav>
+<section><h2>01 &nbsp; Load tomorrow’s work</h2>
+<p><code>GET /v1/visits?date=YYYY-MM-DD</code> returns booking IDs, customer IDs, local start times and versions. Fetch technicians and the ordered waitlist for the same service area. Use Asia/Kolkata for the service day. Check consent and suppression before each attempt.</p>
+<p><code>POST /v1/calls</code> queues a call with an idempotency key based on visit ID, date and attempt. Keep phone numbers in the booking platform.</p></section>
+<section><h2>02 &nbsp; Receive and route</h2>
+<p><code>POST /hooks/voice</code> accepts event ID, call ID, timestamp, digits, transcript and provider status. Verify the signature and timestamp, reject replays, persist the event, then acknowledge with 202. Ignore duplicate event IDs and stale sequence numbers.</p>
+<p>Route confirmed visits and changes to extraction. Send uncertainty to <code>POST /v1/reviews</code>. Page urgent cases immediately. For opt-outs, update the suppression list before any retry. Release cancellations and offer capacity in queue order.</p></section>
+<section><h2>03 &nbsp; Commit the schedule</h2>
+<p><code>PUT /v1/visits/{id}/slot</code> uses If-Match with the booking version. In PostgreSQL, lock the visit, check availability and write schedule plus outbox in one transaction. On 409 or 412, reload availability and ask for another time.</p>
+<p>PostgreSQL owns customers, visits, technicians, waiting_list, responses and schedule. Add webhook_events and outbox for delivery. A worker upserts MongoDB calls by event ID with transcript, extracted JSON and decision. Restrict access and expire raw transcripts.</p></section>
+<section><h2>04 &nbsp; Recover and reconcile</h2>
+<p>Retry transient errors with backoff and jitter up to three times. Move exhausted events to a dead-letter queue and alert operations. Keep unresolved visits off dispatch. Reconcile outbox events against booking versions before sending the final technician list. Trace redacted IDs and latency only.</p></section></html>

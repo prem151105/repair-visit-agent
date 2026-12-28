@@ -1,0 +1,299 @@
+[
+  {
+    "customer": 1,
+    "key": "1",
+    "reply": "Fridge leaking, City Mall, 09",
+    "question": "inspection fee",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "Fridge leaking, City Mall, 09",
+      "inspection fee",
+      "Inspection costs INR 250."
+    ],
+    "details": {
+      "problem": "Fridge leaking",
+      "landmark": "City Mall",
+      "slot": "09"
+    },
+    "status": "booked",
+    "reason": "Confirm: requested time available with Asha at 09:00.",
+    "original": "09",
+    "assignment": "09:Asha",
+    "human": false
+  },
+  {
+    "customer": 2,
+    "key": "1",
+    "reply": "पंखा बंद है, मंदिर के पास, सुबह 9 बजे",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "पंखा बंद है, मंदिर के पास, सुबह 9 बजे"
+    ],
+    "details": {
+      "problem": "पंखा बंद है",
+      "landmark": "मंदिर के पास",
+      "slot": "09"
+    },
+    "status": "booked",
+    "reason": "Confirm: requested time available with Kabir at 09:00.",
+    "original": "09",
+    "assignment": "09:Kabir",
+    "human": false
+  },
+  {
+    "customer": 3,
+    "key": "1",
+    "reply": "Washer noisy, Gate B, 09",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "Washer noisy, Gate B, 09"
+    ],
+    "details": {
+      "problem": "Washer noisy",
+      "landmark": "Gate B",
+      "slot": "09"
+    },
+    "status": "booked",
+    "reason": "Confirm: requested time available with Meera at 09:00.",
+    "original": "09",
+    "assignment": "09:Meera",
+    "human": false
+  },
+  {
+    "customer": 4,
+    "key": "7",
+    "reply": "",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "7",
+      "Invalid key. A coordinator will review your booking.",
+      "Human review: Invalid key. A coordinator will review your booking."
+    ],
+    "status": "invalid",
+    "reason": "Invalid key. A coordinator will review your booking.",
+    "original": "11",
+    "human": true
+  },
+  {
+    "customer": 5,
+    "key": "",
+    "reply": "",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "",
+      "No answer",
+      "Human review: No answer"
+    ],
+    "status": "unanswered",
+    "reason": "No answer",
+    "original": "11",
+    "human": true
+  },
+  {
+    "customer": 6,
+    "key": "1",
+    "reply": "Actually, I will not be home",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "Actually, I will not be home",
+      "Human review: Availability contradicts confirmation."
+    ],
+    "status": "conflict",
+    "reason": "Availability contradicts confirmation.",
+    "original": "11",
+    "human": true
+  },
+  {
+    "customer": 7,
+    "key": "3",
+    "reply": "Come sometime after lunch, maybe",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "3",
+      "Let's find another time tomorrow.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "Come sometime after lunch, maybe",
+      "Human review: Missing details or ambiguous time."
+    ],
+    "details": {
+      "problem": "Come sometime after lunch",
+      "landmark": null,
+      "slot": null
+    },
+    "status": "unclear",
+    "reason": "Missing details or ambiguous time.",
+    "original": "14",
+    "human": true
+  },
+  {
+    "customer": 8,
+    "key": "3",
+    "reply": "AC leaking, Metro, 09",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "3",
+      "Let's find another time tomorrow.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "AC leaking, Metro, 09",
+      "Human review: All technicians booked at 09:00."
+    ],
+    "details": {
+      "problem": "AC leaking",
+      "landmark": "Metro",
+      "slot": "09"
+    },
+    "status": "full",
+    "reason": "All technicians booked at 09:00.",
+    "original": "14",
+    "human": true
+  },
+  {
+    "customer": 9,
+    "key": "1",
+    "reply": "Burning smell from the oven, Park, 14",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "Burning smell from the oven, Park, 14",
+      "Human review: Urgent hazard reported. Escalate immediately."
+    ],
+    "status": "urgent",
+    "reason": "Urgent hazard reported. Escalate immediately.",
+    "original": "14",
+    "human": true
+  },
+  {
+    "customer": 10,
+    "key": "1",
+    "reply": "TV broken, School, 16",
+    "question": "How much will the repair cost?",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "TV broken, School, 16",
+      "How much will the repair cost?",
+      "I don't know. I'll refer this to a person.",
+      "Human review: No verified FAQ answer. Request human quote."
+    ],
+    "details": {
+      "problem": "TV broken",
+      "landmark": "School",
+      "slot": "16"
+    },
+    "status": "unknown",
+    "reason": "No verified FAQ answer. Request human quote.",
+    "original": "16",
+    "human": true
+  },
+  {
+    "customer": 11,
+    "key": "1",
+    "reply": "Do not call me again",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "Do not call me again",
+      "Human review: Suppress future calls and review visit."
+    ],
+    "status": "opt_out",
+    "reason": "Suppress future calls and review visit.",
+    "original": "",
+    "human": true
+  },
+  {
+    "customer": 12,
+    "key": "1",
+    "reply": "AC noisy, Lake, 11",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "AC noisy, Lake, 11"
+    ],
+    "details": {
+      "problem": "AC noisy",
+      "landmark": "Lake",
+      "slot": "11"
+    },
+    "status": "booked",
+    "reason": "Waitlist: requested time available with Asha at 11:00.",
+    "original": "",
+    "assignment": "11:Asha",
+    "human": false
+  },
+  {
+    "customer": 13,
+    "key": "1",
+    "reply": "गीजर खराब, स्कूल, 14 बजे",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "गीजर खराब, स्कूल, 14 बजे"
+    ],
+    "details": {
+      "problem": "गीजर खराब",
+      "landmark": "स्कूल",
+      "slot": "14"
+    },
+    "status": "booked",
+    "reason": "Waitlist: requested time available with Asha at 14:00.",
+    "original": "",
+    "assignment": "14:Asha",
+    "human": false
+  },
+  {
+    "customer": 14,
+    "key": "1",
+    "reply": "Fan stuck, Library, 16",
+    "question": "",
+    "transcript": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thank you for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time tomorrow (09, 11, 14 or 16)?",
+      "Fan stuck, Library, 16"
+    ],
+    "details": {
+      "problem": "Fan stuck",
+      "landmark": "Library",
+      "slot": "16"
+    },
+    "status": "booked",
+    "reason": "Waitlist: requested time available with Asha at 16:00.",
+    "original": "",
+    "assignment": "16:Asha",
+    "human": false
+  }
+]

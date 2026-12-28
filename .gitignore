@@ -1,0 +1,7 @@
+.venv/
+.local/
+__pycache__/
+.env
+*.mp4
+*.zip
+sandbox.jsonl

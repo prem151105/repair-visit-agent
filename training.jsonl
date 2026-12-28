@@ -1,0 +1,10 @@
+{"input":"Fridge leaking, City Mall, 09","output":{"problem":"Fridge leaking","landmark":"City Mall","slot":"09"}}
+{"input":"पंखा बंद है, मंदिर के पास, सुबह 9 बजे","output":{"problem":"पंखा बंद है","landmark":"मंदिर के पास","slot":"09"}}
+{"input":"Washer noisy, Gate B, 11","output":{"problem":"Washer noisy","landmark":"Gate B","slot":"11"}}
+{"input":"AC leaking, Metro, 14","output":{"problem":"AC leaking","landmark":"Metro","slot":"14"}}
+{"input":"गीजर खराब, स्कूल, 14 बजे","output":{"problem":"गीजर खराब","landmark":"स्कूल","slot":"14"}}
+{"input":"Fan stuck, Library, 16","output":{"problem":"Fan stuck","landmark":"Library","slot":"16"}}
+{"input":"टीवी खराब, बाजार, 11 बजे","output":{"problem":"टीवी खराब","landmark":"बाजार","slot":"11"}}
+{"input":"Oven cold, Park, after lunch","output":{"problem":"Oven cold","landmark":"Park","slot":null}}
+{"input":"कूलर बंद, अस्पताल, 16 बजे","output":{"problem":"कूलर बंद","landmark":"अस्पताल","slot":"16"}}
+{"input":"Dryer noisy, , 09","output":{"problem":"Dryer noisy","landmark":null,"slot":"09"}}
